@@ -2,8 +2,11 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
-  // Generous per-test budget: `next dev` compiles routes on first request under parallel workers.
-  timeout: 75000,
+  // Sequential: account.spec.ts performs several UI sign-ups, and Better Auth
+  // allows only 8 sign-ups per 60s per IP, so parallel workers trip the limit.
+  workers: 1,
+  // Generous per-test budget: `next dev` compiles routes on first request.
+  timeout: 90000,
   fullyParallel: false,
   retries: 0,
   use: {

@@ -538,7 +538,7 @@ export function ProfilePanel({
         role="dialog"
         aria-modal="true"
         aria-labelledby="profile-heading"
-        className="glass-strong reveal relative w-full max-w-[680px] overflow-hidden rounded-[26px]"
+        className="glass-crystal reveal relative w-full max-w-[680px] overflow-hidden rounded-[26px]"
       >
         <div className="pointer-events-none absolute -right-24 -top-28 h-64 w-64 rounded-full bg-[var(--accent-glow)] blur-3xl" aria-hidden />
 

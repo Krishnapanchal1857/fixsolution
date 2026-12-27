@@ -172,3 +172,38 @@ The interface is an **investigation instrument**, not a website with a chatbot. 
   dialog does not contain `+919876543210`).
 - No page uses a blanket "Verified" label; profile photo privacy, consent
   history and deletion consequences are stated before acting.
+
+### 6.8 Design upgrade — glass material system
+
+Design tokens (both themes): deep midnight navy (`--navy-950: #07131f`,
+`--navy-900: #0b1d2b`), mint (`--mint: #75e9b4`) and teal
+(`--teal-accent: #37c8b0`) accents, alongside the existing signal accent.
+
+Three explicit glass material levels are defined in `globals.css`:
+
+- `.glass-frosted` — translucent white glass, `backdrop-filter` 20 px,
+  hairline border, fine highlight, used for sidebars, drawers and compact tiles.
+- `.glass-crystal` — stronger translucency, 32 px blur, brighter edge
+  highlights and layered shadows; used for top bars, dialogs, profile sheets
+  and the investigation workspace.
+- `.glass-spatial` — multi-layer surfaces with a soft ambient glow; used for
+  large content panels and the investigation canvas region.
+
+Micro-interactions (background/border/shadow/transform transitions of 240 ms)
+apply to `.panel`, `.card`, `.btn`, the glass level classes, inputs/selects
+and nav items; `prefers-reduced-motion` is respected. Existing surfaces were
+moved onto the new classes: the workspace sidebar uses
+`.glass-frosted`, the top bar uses `.glass-crystal`, and the auth/profile
+dialogs use `.glass-crystal`.
+
+Reusable presentational components live in
+`src/components/ui/Glass.tsx`: `GlassPanel`, `GlassButton`, `GlassInput`,
+`GlassDialog`, `GlassBottomSheet`, `CrystalCard`, `GlassCategoryCard`,
+`GlassInvestigationNode`, `GlassSidebar`, `GlassTopbar`. Parents own state,
+data and event handlers; components are drop-in wrappers over the CSS
+classes.
+
+Known limits: the reference screenshot was not available in this environment,
+so the hero photography and the inline microphone/attachment/location controls
+from the written brief could not be reproduced; no fake data or simulated
+agent events were added.

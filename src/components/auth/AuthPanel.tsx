@@ -203,7 +203,7 @@ export function AuthPanel({
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-heading"
-        className="glass-strong reveal relative w-full max-w-[480px] overflow-hidden rounded-[26px]"
+        className="glass-crystal reveal relative w-full max-w-[480px] overflow-hidden rounded-[26px]"
       >
         <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-[var(--accent-glow)] blur-3xl" aria-hidden />
         <div className="relative flex items-start justify-between gap-3 border-b border-line px-5 pb-4 pt-5 sm:px-6">

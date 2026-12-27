@@ -51,6 +51,25 @@
   --aurora-a: rgba(142, 139, 255, 0.17);
   --aurora-b: rgba(70, 215, 197, 0.11);
   --aurora-c: rgba(255, 122, 69, 0.1);
+
+  /* Design upgrade palette: deep midnight navy, mint and teal accents. */
+  --navy-950: #07131f;
+  --navy-900: #0b1d2b;
+  --mint: #75e9b4;
+  --teal-accent: #37c8b0;
+
+  /* Glass material levels (frosted / crystal / spatial). */
+  --glass-frosted-bg: rgba(255, 255, 255, 0.05);
+  --glass-frosted-blur: 20px;
+  --glass-frosted-border: rgba(255, 255, 255, 0.16);
+  --glass-crystal-bg: rgba(255, 255, 255, 0.075);
+  --glass-crystal-blur: 32px;
+  --glass-crystal-border: rgba(255, 255, 255, 0.22);
+  --glass-spatial-bg: rgba(9, 19, 33, 0.6);
+  --glass-spatial-blur: 18px;
+  --glass-spatial-border: rgba(255, 255, 255, 0.12);
+  --glass-glow: rgba(117, 233, 180, 0.16);
+
   color-scheme: dark;
 }
 
@@ -95,6 +114,25 @@
   --aurora-a: rgba(142, 139, 255, 0.2);
   --aurora-b: rgba(70, 215, 197, 0.16);
   --aurora-c: rgba(255, 122, 69, 0.12);
+
+  /* Design upgrade palette (light mirror). */
+  --navy-950: #07131f;
+  --navy-900: #0b1d2b;
+  --mint: #75e9b4;
+  --teal-accent: #37c8b0;
+
+  /* Glass material levels (light mirror). */
+  --glass-frosted-bg: rgba(11, 29, 43, 0.05);
+  --glass-frosted-blur: 20px;
+  --glass-frosted-border: rgba(11, 29, 43, 0.14);
+  --glass-crystal-bg: rgba(255, 255, 255, 0.72);
+  --glass-crystal-blur: 32px;
+  --glass-crystal-border: rgba(255, 255, 255, 0.9);
+  --glass-spatial-bg: rgba(9, 19, 33, 0.55);
+  --glass-spatial-blur: 18px;
+  --glass-spatial-border: rgba(11, 29, 43, 0.14);
+  --glass-glow: rgba(117, 233, 180, 0.22);
+
   color-scheme: light;
 }
 
@@ -248,6 +286,60 @@
     border-radius: 16px;
     backdrop-filter: blur(12px) saturate(130%);
     -webkit-backdrop-filter: blur(12px) saturate(130%);
+  }
+
+  /* Design upgrade: three explicit glass material levels. */
+  .glass-frosted {
+    background: var(--glass-frosted-bg);
+    border: 1px solid var(--glass-frosted-border);
+    border-radius: 18px;
+    backdrop-filter: blur(var(--glass-frosted-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--glass-frosted-blur)) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  .glass-crystal {
+    background: var(--glass-crystal-bg);
+    border: 1px solid var(--glass-crystal-border);
+    border-radius: 22px;
+    backdrop-filter: blur(var(--glass-crystal-blur)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--glass-crystal-blur)) saturate(150%);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 18px 50px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  }
+  .glass-spatial {
+    background: var(--glass-spatial-bg);
+    border: 1px solid var(--glass-spatial-border);
+    border-radius: 20px;
+    backdrop-filter: blur(var(--glass-spatial-blur)) saturate(130%);
+    -webkit-backdrop-filter: blur(var(--glass-spatial-blur)) saturate(130%);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 24px 60px rgba(0, 0, 0, 0.5),
+      0 0 44px var(--glass-glow);
+  }
+
+  /* Micro-interactions: smooth 200-350ms transitions for glass surfaces and controls. */
+  .panel,
+  .card,
+  .btn,
+  .glass-frosted,
+  .glass-crystal,
+  .glass-spatial,
+  input,
+  select,
+  textarea,
+  .nav-item,
+  .tab {
+    transition:
+      background-color 240ms ease,
+      border-color 240ms ease,
+      box-shadow 240ms ease,
+      transform 240ms ease,
+      color 240ms ease;
   }
 
   /* ── Buttons ────────────────────────────────────────────────────────── */

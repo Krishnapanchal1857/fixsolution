@@ -860,7 +860,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
 
       {/* Desktop sidebar / icon rail */}
       <aside
-        className="sticky top-0 hidden h-screen border-r border-line bg-bg/55 backdrop-blur-2xl lg:flex lg:flex-col"
+        className="sticky top-0 hidden h-screen border-r border-line lg:flex lg:flex-col glass-frosted"
         aria-label="Workspace sidebar"
       >
         {sidebarCollapsed ? rail : sidebar}
@@ -883,7 +883,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
 
       <div className="min-w-0">
         {/* Top bar (all breakpoints; drawer trigger only below lg) */}
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-bg/65 px-3 backdrop-blur-2xl sm:h-16 sm:px-5 lg:px-7">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line glass-crystal px-3 sm:h-16 sm:px-5 lg:px-7">
           <button
             type="button"
             className="btn btn-sm btn-ghost px-2 lg:hidden"
