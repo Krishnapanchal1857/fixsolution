@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Activity, FlaskConical, Layers, ListChecks, ShieldAlert, ShieldCheck, UserRound } from "lucide-react";
@@ -28,7 +29,7 @@ const MOBILE_LINKS = [
 ] as const;
 
 /** Glass top bar + mobile tab bar for the secondary surfaces (demo, safety, evaluation, review). */
-export function SiteNav({ emergencyHref = "/?view=safety#emergency" }: { emergencyHref?: string }) {
+function SiteNavInner({ emergencyHref = "/?view=safety#emergency" }: { emergencyHref?: string }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const activeView = pathname === "/" ? (searchParams.get("view") ?? "home") : pathname.replace(/^\//, "");
@@ -105,5 +106,18 @@ export function SiteNav({ emergencyHref = "/?view=safety#emergency" }: { emergen
         </div>
       </nav>
     </>
+  );
+}
+
+/** Glass top bar + mobile tab bar for the secondary surfaces (demo, safety, evaluation, review). */
+export function SiteNav({ emergencyHref = "/?view=safety#emergency" }: { emergencyHref?: string }) {
+  return (
+    <Suspense
+      fallback={
+        <header className="sticky top-0 z-40 h-14 border-b border-line bg-bg/55 backdrop-blur-xl sm:h-16" />
+      }
+    >
+      <SiteNavInner emergencyHref={emergencyHref} />
+    </Suspense>
   );
 }
