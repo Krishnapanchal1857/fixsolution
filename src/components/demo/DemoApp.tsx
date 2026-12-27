@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -46,7 +46,7 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-export function DemoApp() {
+export function DemoApp({ embedded = false }: { embedded?: boolean } = {}) {
   const [sessionReady, setSessionReady] = useState(false);
   const [sessionError, setSessionError] = useState<string | null>(null);
   const [activeScenario, setActiveScenario] = useState<DemoScenario | null>(null);
@@ -239,17 +239,17 @@ export function DemoApp() {
     </div>
   );
 
-  /* ── Scenario picker ──────────────────────────────────────────────────── */
+  /* â”€â”€ Scenario picker â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
   if (!activeScenario) {
     return (
       <div className="min-h-screen">
         <a href="#demo-main" className="skip-link">Skip to main content</a>
-        <SiteNav />
+        {!embedded && <SiteNav />}
         {banner}
         <main id="demo-main" className="mx-auto w-full max-w-[1440px] px-4 py-7 sm:px-6 lg:py-10">
           <div className="max-w-[76ch]">
-            <div className="eyebrow mb-2">Reference demo · four fictional scenarios</div>
+            <div className="eyebrow mb-2">Reference demo Â· four fictional scenarios</div>
             <h1 className="display m-0 text-[38px] leading-[1.02] text-ink sm:text-[52px]">
               Watch the investigation, not a chat reply.
             </h1>
@@ -285,7 +285,7 @@ export function DemoApp() {
                   </span>
                   {scenario.setup === "photo" && <span className="tag">fictional photo</span>}
                   {scenario.setup === "label" && <span className="tag">fictional label image</span>}
-                  {scenario.id === "stalking" && <span className="tag tag-amber">non-emergency · emergency notice shown first</span>}
+                  {scenario.id === "stalking" && <span className="tag tag-amber">non-emergency Â· emergency notice shown first</span>}
                 </div>
                 <h2 className="display mt-3 mb-1.5 text-[26px] leading-tight text-ink">{scenario.title}</h2>
                 <p className="m-0 flex-1 text-[13.5px] leading-relaxed text-soft">{scenario.blurb}</p>
@@ -302,7 +302,7 @@ export function DemoApp() {
                   </button>
                   {!sessionReady && !sessionError && (
                     <span className="inline-flex items-center gap-1.5 text-[12px] text-muted">
-                      <LoaderCircle aria-hidden size={13} className="animate-spin" /> Starting demo session…
+                      <LoaderCircle aria-hidden size={13} className="animate-spin" /> Starting demo sessionâ€¦
                     </span>
                   )}
                 </div>
@@ -314,7 +314,7 @@ export function DemoApp() {
             <div>
               <h2 className="m-0 text-[14px] font-semibold text-ink">What is real in the demo</h2>
               <ul className="mt-2 mb-0 grid list-disc gap-1 pl-5 text-[13px] leading-relaxed text-soft">
-                <li>The same emergency phrase gate that runs before every step — near-miss and negation wording is handled.</li>
+                <li>The same emergency phrase gate that runs before every step â€” near-miss and negation wording is handled.</li>
                 <li>The same classifier model (bootstrap-trained) and the same registry records, so withheld legal candidates really are withheld.</li>
                 <li>The same approval-hash check and draft claim verifier. Edited drafts that overclaim are blocked.</li>
                 <li>Each timeline node is an actual tool call or decision with its real arguments, observation and output.</li>
@@ -325,8 +325,8 @@ export function DemoApp() {
               <ul className="mt-2 mb-0 grid list-disc gap-1 pl-5 text-[13px] leading-relaxed text-soft">
                 <li>All reports, names, places and images are fictional fixtures created for this demo.</li>
                 <li>Photo and label reading use a fixture perception provider, not live OCR or vision.</li>
-                <li>Approval, handoff, “I submitted it”, “resolved” and follow-ups are labelled simulated; no real site opens and nothing leaves this sandbox.</li>
-                <li>Demo state travels in a sealed, expiring token in your browser tab — nothing is written to the case store.</li>
+                <li>Approval, handoff, â€œI submitted itâ€, â€œresolvedâ€ and follow-ups are labelled simulated; no real site opens and nothing leaves this sandbox.</li>
+                <li>Demo state travels in a sealed, expiring token in your browser tab â€” nothing is written to the case store.</li>
               </ul>
             </div>
           </section>
@@ -335,23 +335,23 @@ export function DemoApp() {
     );
   }
 
-  /* ── Scenario runner ──────────────────────────────────────────────────── */
+  /* â”€â”€ Scenario runner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
   const scenario = activeScenario;
 
   return (
     <div className="min-h-screen">
       <a href="#demo-main" className="skip-link">Skip to main content</a>
-      <SiteNav />
+      {!embedded && <SiteNav />}
       {banner}
       <main id="demo-main" className="mx-auto w-full max-w-[1500px] px-3 py-4 sm:px-5 lg:px-7 lg:py-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className="btn btn-sm" onClick={backToScenarios}>
-              ← All scenarios
+              â† All scenarios
             </button>
             <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
-              Scenario · {scenario.id.replace("_", " ")}
+              Scenario Â· {scenario.id.replace("_", " ")}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -415,7 +415,7 @@ export function DemoApp() {
             <ShieldAlert aria-hidden size={16} className="mt-0.5 shrink-0 text-safety" />
             <p className="m-0">
               {scenario.safetyNotice}{" "}
-              <a href="tel:112" className="link font-semibold">Call 112</a> · <a href="tel:181" className="link font-semibold">Call 181</a> ·{" "}
+              <a href="tel:112" className="link font-semibold">Call 112</a> Â· <a href="tel:181" className="link font-semibold">Call 181</a> Â·{" "}
               <Link href="/safety#emergency" className="link">Emergency information</Link>
             </p>
           </div>
@@ -424,7 +424,7 @@ export function DemoApp() {
         {caseState ? (
           <>
             <CaseHeader state={caseState} mode="demo" busy={busy} as="h2">
-              <span className="tag tag-amber">Simulated · nothing sent</span>
+              <span className="tag tag-amber">Simulated Â· nothing sent</span>
               {planner && (
                 <span className="tag" title="Which planner chose the steps in the last run">
                   Planner: {planner === "gemini" ? "Gemini (validated)" : "local policy"}
@@ -465,12 +465,13 @@ export function DemoApp() {
               <span className="tag tag-amber">Demo scenario</span>
             </div>
             <p className="mt-1.5 mb-4 max-w-[80ch] text-[13.5px] leading-relaxed text-soft">
-              {busy ? "Running the sandbox engine — each real step below will appear on the timeline." : scenario.blurb}
+              {busy ? "Running the sandbox engine â€” each real step below will appear on the timeline." : scenario.blurb}
             </p>
-            <Timeline events={events} busy selectedId={selectedEventId} onSelect={handleSelectEvent} showPathHints emptyHint="Starting the sandbox run…" />
+            <Timeline events={events} busy selectedId={selectedEventId} onSelect={handleSelectEvent} showPathHints emptyHint="Starting the sandbox runâ€¦" />
           </div>
         )}
       </main>
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { UserAvatar } from "@/components/UserAvatar";
@@ -24,7 +24,6 @@ const NAV_GROUPS: NavGroup[] = [
     label: "Workspace",
     items: [
       { label: "Home", view: "home" },
-      { label: "New Investigation", view: "workspace" },
       { label: "My Investigations", view: "workspace" },
       { label: "FoodSafe", view: "demo" },
       { label: "Women's Safety", view: "safety" },
@@ -50,10 +49,12 @@ const NAV_GROUPS: NavGroup[] = [
 export function HomeSidebar({
   session,
   onSignOut,
+  onSignIn,
   view,
 }: {
   session: SessionResponse | null;
   onSignOut: () => void;
+  onSignIn: () => void;
   view: HomeView;
 }) {
   const user = session?.user;
@@ -68,7 +69,7 @@ export function HomeSidebar({
 
   return (
     <aside
-      className="glass-frosted hidden h-screen w-[255px] shrink-0 flex-col overflow-y-auto lg:flex"
+      className="glass-frosted sticky top-0 hidden h-screen w-[255px] shrink-0 flex-col overflow-y-auto lg:flex"
       aria-label="Home navigation"
     >
       <div className="border-b border-line px-5 py-5">
@@ -138,9 +139,9 @@ export function HomeSidebar({
               Sign out
             </button>
           ) : (
-            <Link href="/?view=workspace" className="btn btn-sm btn-ghost mt-3 w-full">
+            <button type="button" className="btn btn-sm btn-ghost mt-3 w-full" onClick={onSignIn}>
               Sign in or create an account
-            </Link>
+            </button>
           )}
         </div>
       </div>

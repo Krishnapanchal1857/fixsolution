@@ -9,7 +9,7 @@ type State =
   | { status: "error"; message: string }
   | { status: "ready"; metrics: EvalMetrics | null; report: EvalReport | null; history: EvalHistoryEntry[] | null };
 
-export function EvaluationView() {
+export function EvaluationView({ embedded = false }: { embedded?: boolean }) {
   const [state, setState] = useState<State>({ status: "loading" });
 
   useEffect(() => {
@@ -57,6 +57,5 @@ export function EvaluationView() {
   if (state.status === "error") {
     return <div className="panel px-6 py-10 text-[14px] text-danger">{state.message}</div>;
   }
-  return <EvalDashboard metrics={state.metrics} report={state.report} history={state.history} embedded />;
+  return <EvalDashboard metrics={state.metrics} report={state.report} history={state.history} embedded={embedded} />;
 }
-

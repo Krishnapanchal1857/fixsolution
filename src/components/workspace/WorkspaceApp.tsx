@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
@@ -129,7 +129,7 @@ function readSidebarCollapsed(): boolean {
   }
 }
 
-export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {}) {
+export function WorkspaceApp({ initialCaseId, embedded = false }: { initialCaseId?: string; embedded?: boolean } = {}) {
   const [session, setSession] = useState<SessionResponse | null>(null);
   const [booting, setBooting] = useState(true);
   const [bootError, setBootError] = useState<string | null>(null);
@@ -172,7 +172,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
       const res = await apiFetch<CaseListResponse>("/api/cases");
       setCases(res.cases);
       // If the principal changed (sign-in, sign-out, deletion, claim), a case
-      // that used to be open may no longer be visible — never keep showing it.
+      // that used to be open may no longer be visible â€” never keep showing it.
       const cur = activeIdRef.current;
       if (cur && !res.cases.some((c) => c.id === cur)) {
         activeIdRef.current = null;
@@ -358,7 +358,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
     [consumeStream, refreshCases, reloadCase],
   );
 
-  /* ── Intake / create ──────────────────────────────────────────────────── */
+  /* â”€â”€ Intake / create â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
   const createCase = useCallback(
     async (submission: IntakeSubmission) => {
@@ -369,7 +369,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
       setMissingCaseId(null);
       let created: CaseRecord | null = null;
       try {
-        setStage("Creating the case…");
+        setStage("Creating the caseâ€¦");
         const res = await apiFetch<CaseCreateResponse>("/api/cases", {
           method: "POST",
           body: JSON.stringify(submission.input),
@@ -398,7 +398,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
 
         const uploadErrors: string[] = [];
         for (const upload of submission.uploads) {
-          setStage(`Uploading ${upload.file.name}…`);
+          setStage(`Uploading ${upload.file.name}â€¦`);
           try {
             const form = new FormData();
             form.append("file", upload.file, upload.file.name);
@@ -415,7 +415,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
           }
         }
 
-        setStage("Agent running — streaming each real step…");
+        setStage("Agent running â€” streaming each real stepâ€¦");
         await refreshCases();
         await consumeStream(`/api/cases/${res.case.state.id}/run`, { method: "POST", body: "{}" }, res.case.state.id).then(
           async ({ streamError }) => {
@@ -423,7 +423,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
           },
         );
         if (uploadErrors.length > 0) {
-          setNotice(`The case ran, but some attachments were not added: ${uploadErrors.join(" · ")}`);
+          setNotice(`The case ran, but some attachments were not added: ${uploadErrors.join(" Â· ")}`);
         }
       } catch (e) {
         setError(messageOf(e));
@@ -438,7 +438,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
     [consumeStream, refreshCases, reloadCase, session],
   );
 
-  /* ── Case actions ─────────────────────────────────────────────────────── */
+  /* â”€â”€ Case actions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
   const handleAnswer = useCallback(
     (answer: string) => {
@@ -544,7 +544,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
         }
         setConfirmDeleteId(null);
         setConfirmDeleteActive(false);
-        setNotice("Case deleted — its timeline, draft, attachments and approvals are removed.");
+        setNotice("Case deleted â€” its timeline, draft, attachments and approvals are removed.");
         await refreshCases();
       } catch (e) {
         setError(messageOf(e));
@@ -603,7 +603,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
   const isStaff = session?.auth.role === "reviewer" || session?.auth.role === "admin";
   const accountLabel = session?.user.displayName ?? session?.user.email ?? "Account";
 
-  /* ── Sidebar (expanded) ───────────────────────────────────────────────── */
+  /* â”€â”€ Sidebar (expanded) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
   const sidebar = (
     <div className="flex h-full min-h-0 flex-col">
@@ -638,21 +638,21 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
 
       <nav aria-label="Other surfaces" className="mt-3 grid gap-1 px-4">
         <Link
-          href="/safety"
+          href="/?view=safety"
           className="nav-item border-red/30 bg-[var(--red-soft)] text-red hover:border-red/50 hover:bg-[var(--red-soft)] hover:text-red"
         >
-          <ShieldAlert aria-hidden size={15} /> Safety · emergency 112
+          <ShieldAlert aria-hidden size={15} /> Safety Â· emergency 112
         </Link>
-        <Link href="/demo" className="nav-item">
+        <Link href="/?view=demo" className="nav-item">
           <FlaskConical aria-hidden size={15} /> Interactive demo
         </Link>
         {isStaff && (
           <>
-            <Link href="/evaluation" className="nav-item">
+            <Link href="/?view=evaluation" className="nav-item">
               <Activity aria-hidden size={15} /> Evaluation dashboard
               <span className="tag tag-violet ml-auto">staff</span>
             </Link>
-            <Link href="/review" className="nav-item">
+            <Link href="/?view=review" className="nav-item">
               <ListChecks aria-hidden size={15} /> Review queue
               <span className="tag tag-violet ml-auto">staff</span>
             </Link>
@@ -727,7 +727,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
                             disabled={deletingId === c.id}
                             onClick={() => void deleteCase(c.id)}
                           >
-                            {deletingId === c.id ? "Deleting…" : "Delete"}
+                            {deletingId === c.id ? "Deletingâ€¦" : "Delete"}
                           </button>
                           <button type="button" className="btn btn-sm btn-ghost" onClick={() => setConfirmDeleteId(null)} disabled={deletingId === c.id}>
                             Cancel
@@ -752,7 +752,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
               setProfileOpen(true);
               setDrawerOpen(false);
             }}
-            aria-label={isAccount ? `Profile & privacy: ${accountLabel}` : "Profile & privacy — guest session"}
+            aria-label={isAccount ? `Profile & privacy: ${accountLabel}` : "Profile & privacy â€” guest session"}
             data-testid="open-profile"
           >
             <UserAvatar image={session.user.image} name={isAccount ? accountLabel : session.user.displayName ?? "Guest"} size={32} />
@@ -780,9 +780,9 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
         )}
         {session && (
           <p className="mt-2 mb-0 px-1 text-[11px] leading-relaxed text-muted">
-            {session.user.phoneVerified ? "Phone check: mock, completed · " : ""}
+            {session.user.phoneVerified ? "Phone check: mock, completed Â· " : ""}
             {session.capabilities.ephemeralStorage
-              ? "Storage: in-memory (ephemeral) — lost on server restart."
+              ? "Storage: in-memory (ephemeral) â€” lost on server restart."
               : "Storage: server-side case store."}
             {!session.capabilities.geminiPlanner ? " AI planner: local policy." : ""}
             {!session.capabilities.geminiPerception ? " Photo AI: not configured." : ""}
@@ -792,11 +792,11 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
     </div>
   );
 
-  /* ── Sidebar (collapsed icon rail, desktop only) ──────────────────────── */
+  /* â”€â”€ Sidebar (collapsed icon rail, desktop only) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
   const rail = (
     <div className="flex h-full flex-col items-center gap-2 py-3">
-      <Link href="/workspace" aria-label="FixSolution workspace" className="mb-1 inline-flex rounded-xl p-1.5 transition-colors hover:bg-surface2">
+      <Link href="/?view=workspace" aria-label="FixSolution workspace" className="mb-1 inline-flex rounded-xl p-1.5 transition-colors hover:bg-surface2">
         <BrandMark compact />
       </Link>
       <button type="button" className="btn btn-sm btn-ghost h-10 w-10 px-0" onClick={toggleSidebar} aria-label="Expand sidebar" title="Expand sidebar">
@@ -813,18 +813,18 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
         <Plus aria-hidden size={17} />
       </button>
       <span className="my-1 h-px w-7 bg-line" aria-hidden />
-      <Link href="/safety" className="btn btn-sm btn-ghost h-10 w-10 px-0 text-red" aria-label="Safety and emergency 112" title="Safety · emergency 112">
+      <Link href="/?view=safety" className="btn btn-sm btn-ghost h-10 w-10 px-0 text-red" aria-label="Safety and emergency 112" title="Safety Â· emergency 112">
         <ShieldAlert aria-hidden size={17} />
       </Link>
-      <Link href="/demo" className="btn btn-sm btn-ghost h-10 w-10 px-0" aria-label="Interactive demo" title="Interactive demo">
+      <Link href="/?view=demo" className="btn btn-sm btn-ghost h-10 w-10 px-0" aria-label="Interactive demo" title="Interactive demo">
         <FlaskConical aria-hidden size={17} />
       </Link>
       {isStaff && (
         <>
-          <Link href="/evaluation" className="btn btn-sm btn-ghost h-10 w-10 px-0" aria-label="Evaluation dashboard" title="Evaluation dashboard">
+          <Link href="/?view=evaluation" className="btn btn-sm btn-ghost h-10 w-10 px-0" aria-label="Evaluation dashboard" title="Evaluation dashboard">
             <Activity aria-hidden size={17} />
           </Link>
-          <Link href="/review" className="btn btn-sm btn-ghost h-10 w-10 px-0" aria-label="Review queue" title="Review queue">
+          <Link href="/?view=review" className="btn btn-sm btn-ghost h-10 w-10 px-0" aria-label="Review queue" title="Review queue">
             <ListChecks aria-hidden size={17} />
           </Link>
         </>
@@ -845,29 +845,31 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
     </div>
   );
 
-  /* ── Render ───────────────────────────────────────────────────────────── */
+  /* â”€â”€ Render â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
   return (
     <div
       className={cn(
         "min-h-screen lg:grid",
-        sidebarCollapsed ? "lg:grid-cols-[80px_minmax(0,1fr)]" : "lg:grid-cols-[300px_minmax(0,1fr)]",
+        !embedded && (sidebarCollapsed ? "lg:grid-cols-[80px_minmax(0,1fr)]" : "lg:grid-cols-[300px_minmax(0,1fr)]"),
       )}
     >
       <a href="#workspace-main" className="skip-link">
         Skip to main content
       </a>
 
-      {/* Desktop sidebar / icon rail */}
-      <aside
-        className="sticky top-0 hidden h-screen border-r border-line lg:flex lg:flex-col glass-frosted"
-        aria-label="Workspace sidebar"
-      >
-        {sidebarCollapsed ? rail : sidebar}
-      </aside>
+      {/* Desktop sidebar / icon rail (hidden when embedded in the home shell) */}
+      {!embedded && (
+        <aside
+          className="sticky top-0 hidden h-screen border-r border-line lg:flex lg:flex-col glass-frosted"
+          aria-label="Workspace sidebar"
+        >
+          {sidebarCollapsed ? rail : sidebar}
+        </aside>
+      )}
 
       {/* Mobile drawer */}
-      {drawerOpen && (
+      {!embedded && drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden" role="presentation">
           <div className="absolute inset-0 bg-black/65 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} aria-hidden />
           <div
@@ -884,21 +886,27 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
       <div className="min-w-0">
         {/* Top bar (all breakpoints; drawer trigger only below lg) */}
         <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line glass-crystal px-3 sm:h-16 sm:px-5 lg:px-7">
-          <button
-            type="button"
-            className="btn btn-sm btn-ghost px-2 lg:hidden"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="Open workspace menu"
-          >
-            <Menu aria-hidden size={18} />
-          </button>
-          <div className="lg:hidden">
-            <BrandLink />
-          </div>
+          {!embedded && (
+            <>
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost px-2 lg:hidden"
+                onClick={() => setDrawerOpen(true)}
+                aria-label="Open workspace menu"
+              >
+                <Menu aria-hidden size={18} />
+              </button>
+              <div className="lg:hidden">
+                <BrandLink />
+              </div>
+            </>
+          )}
           <div className="hidden min-w-0 flex-1 items-center gap-2 lg:flex">
-            <Link href="/workspace" className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-ink">
-              Workspace
-            </Link>
+            {!embedded && (
+              <Link href="/?view=workspace" className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-ink">
+                Workspace
+              </Link>
+            )}
             {view === "case" && activeState && (
               <>
                 <span className="text-muted" aria-hidden>/</span>
@@ -918,7 +926,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
             className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-red/45 bg-[var(--red-soft)] px-2.5 text-[12.5px] font-semibold text-red transition-colors hover:border-red"
           >
             <ShieldAlert aria-hidden size={14} />
-            <span className="hidden sm:inline">Emergency · 112</span>
+            <span className="hidden sm:inline">Emergency Â· 112</span>
             <span className="sm:hidden">112</span>
           </Link>
           <ThemeToggle />
@@ -957,7 +965,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
             <div className="panel grid min-h-[320px] place-items-center px-6 py-16 text-center" role="status" aria-live="polite">
               <div>
                 <LoaderCircle aria-hidden size={22} className="mx-auto animate-spin text-accent" />
-                <p className="mt-3 mb-0 text-[14px] font-semibold text-ink">Opening your workspace…</p>
+                <p className="mt-3 mb-0 text-[14px] font-semibold text-ink">Opening your workspaceâ€¦</p>
                 <p className="mt-1 mb-0 text-[12.5px] text-muted">Checking the session cookie, account and case store.</p>
               </div>
             </div>
@@ -978,7 +986,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
                 <RefreshCw aria-hidden size={15} /> Try again
               </button>
               <p className="mt-4 mb-0 text-[12.5px] text-muted">
-                In an emergency, call <a href="tel:112" className="link">112</a> or <a href="tel:181" className="link">181</a> — no app needed.
+                In an emergency, call <a href="tel:112" className="link">112</a> or <a href="tel:181" className="link">181</a> â€” no app needed.
               </p>
             </div>
           ) : (
@@ -989,7 +997,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
                     <UserRound aria-hidden size={16} className="mt-0.5 shrink-0 text-teal" />
                     <p className="m-0 max-w-[76ch] text-[13px] leading-relaxed text-soft">
                       <strong className="font-semibold text-ink">Guest cases found in this browser.</strong> Move investigations created before you signed in
-                      into {session.user.email ?? "your account"} — only this browser’s signed guest session is touched.
+                      into {session.user.email ?? "your account"} â€” only this browserâ€™s signed guest session is touched.
                     </p>
                   </div>
                   <button
@@ -1000,7 +1008,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
                     data-testid="claim-guest-cases"
                   >
                     {claimBusy ? <LoaderCircle aria-hidden size={14} className="animate-spin" /> : <ArrowRight aria-hidden size={14} />}
-                    {claimBusy ? "Moving…" : "Move guest cases"}
+                    {claimBusy ? "Movingâ€¦" : "Move guest cases"}
                   </button>
                 </div>
               )}
@@ -1041,18 +1049,18 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
                   <div className="relative">
                     <div className="eyebrow mb-2">Persistent case link</div>
                     <h1 id="missing-case-heading" className="display m-0 text-[32px] leading-tight text-ink sm:text-[40px]">
-                      This case isn’t available here
+                      This case isnâ€™t available here
                     </h1>
                     <p className="mx-auto mt-3 mb-0 max-w-[62ch] text-[14px] leading-relaxed text-soft">
                       <span className="font-mono text-[12px] text-muted">{missingCaseId}</span> was not found for the session you are using now. Either the link is
-                      mistyped, or the case belongs to a different guest session or account. FixSolution answers “not found” for other people’s cases so their
+                      mistyped, or the case belongs to a different guest session or account. FixSolution answers â€œnot foundâ€ for other peopleâ€™s cases so their
                       existence is never disclosed.
                     </p>
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
                       <button type="button" className="btn btn-primary" onClick={newInvestigation}>
                         <Plus aria-hidden size={15} /> Start a new investigation
                       </button>
-                      <Link href="/workspace" className="btn">
+                      <Link href="/?view=workspace" className="btn">
                         Open workspace
                       </Link>
                       {!isAccount && (
@@ -1090,7 +1098,7 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
                           disabled={deletingId === activeState.id}
                           data-testid="delete-case-confirm"
                         >
-                          {deletingId === activeState.id ? "Deleting…" : "Yes, delete"}
+                          {deletingId === activeState.id ? "Deletingâ€¦" : "Yes, delete"}
                         </button>
                         <button type="button" className="btn btn-sm btn-ghost" onClick={() => setConfirmDeleteActive(false)} disabled={deletingId === activeState.id}>
                           Cancel
@@ -1146,13 +1154,13 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
                       },
                       {
                         Icon: Layers,
-                        title: "It shows what is checked — and what is not",
+                        title: "It shows what is checked â€” and what is not",
                         body: "Labels say who provided or produced each finding. A legal record appears only after it passes the registry gate, and it is still marked not human-reviewed. Missing or unverified sources are withheld, not filled in.",
                       },
                       {
                         Icon: Send,
                         title: "It never submits for you",
-                        body: "You approve the exact channel, URL and draft first. Approving only unlocks a link and a copy-ready draft; you submit it yourself. “Submitted” and “resolved” are always your own reports.",
+                        body: "You approve the exact channel, URL and draft first. Approving only unlocks a link and a copy-ready draft; you submit it yourself. â€œSubmittedâ€ and â€œresolvedâ€ are always your own reports.",
                       },
                     ].map(({ Icon, title, body }) => (
                       <div key={title} className="card px-4 py-3.5">
@@ -1168,13 +1176,13 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
                       <FlaskConical aria-hidden size={17} className="mt-0.5 shrink-0 text-soft" />
                       <p className="m-0 max-w-[78ch] text-[13px] leading-relaxed text-soft">
                         Want to see the whole path first? The reference demo runs four fictional scenarios with simulated actions, and never touches real cases.{" "}
-                        <Link href="/demo" className="link font-semibold">
+                        <Link href="/?view=demo" className="link font-semibold">
                           Open the demo
                         </Link>
                         .
                       </p>
                     </div>
-                    <Link href="/demo" className="btn btn-sm shrink-0">
+                    <Link href="/?view=demo" className="btn btn-sm shrink-0">
                       View demo scenarios <ArrowRight aria-hidden size={14} />
                     </Link>
                   </section>
@@ -1256,3 +1264,4 @@ export function WorkspaceApp({ initialCaseId }: { initialCaseId?: string } = {})
     </div>
   );
 }
+

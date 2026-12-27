@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -24,7 +24,7 @@ export function SessionChip() {
     const label = session.user.displayName ?? session.user.email ?? "Account";
     return (
       <Link
-        href="/workspace?profile=1"
+        href="/?view=workspace"
         className="inline-flex min-h-9 items-center gap-2 rounded-xl border border-line bg-surface2/60 px-2 py-1.5 text-[12.5px] font-semibold text-ink transition-colors hover:border-line-strong"
         aria-label={`Account: ${label}. Open profile and privacy.`}
         title="Profile, privacy & account"
@@ -66,3 +66,4 @@ export function SessionChip() {
     </>
   );
 }
+

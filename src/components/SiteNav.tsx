@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Activity, FlaskConical, Layers, ListChecks, ShieldAlert, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BrandLink } from "./Brand";
@@ -10,25 +10,27 @@ import { ThemeToggle } from "./ThemeToggle";
 import { useSessionData } from "@/lib/session-store";
 
 const BASE_LINKS = [
-  { href: "/workspace", label: "Workspace", Icon: Layers },
-  { href: "/demo", label: "Demo", Icon: FlaskConical },
-  { href: "/safety", label: "Safety", Icon: ShieldAlert },
+  { href: "/?view=workspace", view: "workspace", label: "Workspace", Icon: Layers },
+  { href: "/?view=demo", view: "demo", label: "Demo", Icon: FlaskConical },
+  { href: "/?view=safety", view: "safety", label: "Safety", Icon: ShieldAlert },
 ] as const;
 
 const STAFF_LINKS = [
-  { href: "/evaluation", label: "Evaluation", Icon: Activity },
-  { href: "/review", label: "Review", Icon: ListChecks },
+  { href: "/?view=evaluation", view: "evaluation", label: "Evaluation", Icon: Activity },
+  { href: "/?view=review", view: "review", label: "Review", Icon: ListChecks },
 ] as const;
 
 const MOBILE_LINKS = [
-  { href: "/workspace", label: "Workspace", Icon: Layers },
-  { href: "/demo", label: "Demo", Icon: FlaskConical },
-  { href: "/safety", label: "Safety", Icon: ShieldAlert },
+  { href: "/?view=workspace", view: "workspace", label: "Workspace", Icon: Layers },
+  { href: "/?view=demo", view: "demo", label: "Demo", Icon: FlaskConical },
+  { href: "/?view=safety", view: "safety", label: "Safety", Icon: ShieldAlert },
 ] as const;
 
 /** Glass top bar + mobile tab bar for the secondary surfaces (demo, safety, evaluation, review). */
-export function SiteNav({ emergencyHref = "/safety#emergency" }: { emergencyHref?: string }) {
+export function SiteNav({ emergencyHref = "/?view=safety#emergency" }: { emergencyHref?: string }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const activeView = pathname === "/" ? (searchParams.get("view") ?? "home") : pathname.replace(/^\//, "");
   const { session } = useSessionData();
   const staff = session?.auth.role === "reviewer" || session?.auth.role === "admin";
   const links = staff ? [...BASE_LINKS, ...STAFF_LINKS] : [...BASE_LINKS];
@@ -40,7 +42,7 @@ export function SiteNav({ emergencyHref = "/safety#emergency" }: { emergencyHref
           <BrandLink />
           <nav aria-label="Primary" className="ml-2 hidden min-w-0 flex-1 items-center gap-1 md:flex">
             {links.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const active = activeView === item.view;
               return (
                 <Link
                   key={item.href}
@@ -76,7 +78,7 @@ export function SiteNav({ emergencyHref = "/safety#emergency" }: { emergencyHref
       >
         <div className="mx-auto grid max-w-[560px] grid-cols-4">
           {MOBILE_LINKS.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const active = activeView === item.view;
             return (
               <Link
                 key={item.href}
@@ -93,7 +95,7 @@ export function SiteNav({ emergencyHref = "/safety#emergency" }: { emergencyHref
             );
           })}
           <Link
-            href="/workspace?profile=1"
+            href="/?view=workspace&profile=1"
             className="flex min-h-[58px] flex-col items-center justify-center gap-1 text-[10.5px] font-semibold text-muted transition-colors hover:text-ink"
           >
             <UserRound aria-hidden size={18} />

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -6,18 +6,21 @@ import { Bell, MapPin } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
 import type { SessionResponse } from "@/lib/api-types";
 
-const LOCATIONS = ["Mumbai", "Dadar", "Colaba", "Bandra", "Chembur"];
+const LOCATIONS = ["Mumbai", "Dadar", "Colaba", "Bandra", "Chembur", "Other"];
 
 const LANGUAGES = ["English", "Hindi", "Marathi"];
 
 export function HomeTopbar({
   session,
   onSignOut,
+  onSignIn,
 }: {
   session: SessionResponse | null;
   onSignOut: () => void;
+  onSignIn: () => void;
 }) {
   const [location, setLocation] = useState("Mumbai");
+  const [customCity, setCustomCity] = useState("");
   const [language, setLanguage] = useState("English");
   const [noticesOpen, setNoticesOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,7 +36,7 @@ export function HomeTopbar({
         </label>
         <select
           id="home-location"
-          className="field w-auto max-w-[110px] py-1.5 text-[13px]"
+          className="field w-auto max-w-[130px] py-1.5 text-[13px]"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
         >
@@ -43,6 +46,18 @@ export function HomeTopbar({
             </option>
           ))}
         </select>
+        {location === "Other" && (
+          <label className="min-w-0">
+            <span className="sr-only">Enter your city</span>
+            <input
+              type="text"
+              className="field w-[140px] max-w-[40vw] py-1.5 text-[13px]"
+              placeholder="Enter city"
+              value={customCity}
+              onChange={(e) => setCustomCity(e.target.value)}
+            />
+          </label>
+        )}
       </div>
 
       <div className="ml-auto flex items-center gap-2">
@@ -118,13 +133,14 @@ export function HomeTopbar({
             )}
           </div>
         ) : (
-          <Link
-            href="/?view=workspace"
+          <button
+            type="button"
             className="btn btn-primary btn-sm"
             data-testid="home-sign-in"
+            onClick={onSignIn}
           >
             Sign in
-          </Link>
+          </button>
         )}
       </div>
     </header>

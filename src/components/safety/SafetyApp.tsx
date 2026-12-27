@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -53,7 +53,7 @@ function formatRemaining(ms: number): string {
   return ms >= 0 ? `${clock} remaining` : `overdue by ${clock}`;
 }
 
-/* ── Trip check-in (local only) ─────────────────────────────────────────── */
+/* â”€â”€ Trip check-in (local only) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 interface TripState {
   label: string;
@@ -114,7 +114,7 @@ function TripCheckin() {
         <h2 id="trip-heading" className="m-0 text-[16px] font-semibold text-ink">Trip check-in timer</h2>
       </div>
       <p className="mt-1.5 mb-0 text-[13px] leading-relaxed text-soft">
-        Set a private local timer for a journey. It runs in this tab only — no account, no location, no upload. Closing or refreshing the tab clears it.
+        Set a private local timer for a journey. It runs in this tab only â€” no account, no location, no upload. Closing or refreshing the tab clears it.
       </p>
 
       {!trip && (
@@ -172,19 +172,19 @@ function TripCheckin() {
             </p>
             {!trip.endedAt && (
               <p className={cn("m-0 font-mono text-[13px] sm:col-span-2", overdue ? "font-semibold text-amber" : "text-ink")} data-testid="trip-remaining">
-                {nowMs > 0 ? formatRemaining(remaining) : "…"}
+                {nowMs > 0 ? formatRemaining(remaining) : "â€¦"}
               </p>
             )}
             {trip.endedAt && (
               <p className="m-0 sm:col-span-2">
                 <span className="text-muted">Ended: </span>
-                {formatDateTime(trip.endedAt)} — recorded in this tab only.
+                {formatDateTime(trip.endedAt)} â€” recorded in this tab only.
               </p>
             )}
           </div>
           {overdue && (
             <p className="mt-2 mb-0 text-[12.5px] leading-relaxed text-amber">
-              Your expected time has passed. If you are safe, mark it below. If you are in danger, call 112 now — this timer does not alert anyone.
+              Your expected time has passed. If you are safe, mark it below. If you are in danger, call 112 now â€” this timer does not alert anyone.
             </p>
           )}
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -211,12 +211,12 @@ function TripCheckin() {
   );
 }
 
-/* ── Trusted contact sharing (simulated on this device) ─────────────────── */
+/* â”€â”€ Trusted contact sharing (simulated on this device) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 type GeoStatus = "idle" | "requesting" | "available" | "denied" | "unavailable";
 
 function TrustedContactShare() {
-  const [enabled, setEnabled] = useState(false); // off by default — explicit opt-in
+  const [enabled, setEnabled] = useState(false); // off by default â€” explicit opt-in
   const [contactLabel, setContactLabel] = useState("");
   const [active, setActive] = useState(false);
   const [activatedAt, setActivatedAt] = useState<string | null>(null);
@@ -307,7 +307,7 @@ function TrustedContactShare() {
       {enabled && (
         <div className="mt-3.5 space-y-3">
           <div>
-            <label htmlFor="share-contact" className="eyebrow mb-1 block">Trusted contact — label only</label>
+            <label htmlFor="share-contact" className="eyebrow mb-1 block">Trusted contact â€” label only</label>
             <input
               id="share-contact"
               className="field"
@@ -318,7 +318,7 @@ function TrustedContactShare() {
               onChange={(e) => setContactLabel(e.target.value)}
             />
             <p className="mt-1.5 mb-0 text-[12px] leading-relaxed text-muted">
-              Use a nickname or relationship only. Do not enter a phone number — nothing is dialled, messaged or stored outside this tab, and the label is never sent anywhere.
+              Use a nickname or relationship only. Do not enter a phone number â€” nothing is dialled, messaged or stored outside this tab, and the label is never sent anywhere.
             </p>
           </div>
 
@@ -326,16 +326,16 @@ function TrustedContactShare() {
             <div className="flex flex-wrap items-center gap-2">
               <span className={cn("tag", active ? "tag-amber" : stoppedAt ? "" : "tag-teal")}>
                 <Radio aria-hidden size={12} />
-                {active ? "Active — simulated on this device" : stoppedAt ? "Stopped" : "Ready — not active"}
+                {active ? "Active â€” simulated on this device" : stoppedAt ? "Stopped" : "Ready â€” not active"}
               </span>
               {active && <span className="font-mono text-[11px] text-muted">since {formatDateTime(activatedAt)}</span>}
               {stoppedAt && !active && <span className="font-mono text-[11px] text-muted">stopped {formatDateTime(stoppedAt)}</span>}
             </div>
             <p className="mt-2 mb-0 text-[13px] font-semibold text-ink" data-testid="share-status">
               {active
-                ? `Simulated on this device — no message is sent${contactLabel.trim() ? ` to “${contactLabel.trim()}”` : ""}.`
+                ? `Simulated on this device â€” no message is sent${contactLabel.trim() ? ` to â€œ${contactLabel.trim()}â€` : ""}.`
                 : stoppedAt
-                  ? "Stopped — nothing is being shared, and nothing was ever sent."
+                  ? "Stopped â€” nothing is being shared, and nothing was ever sent."
                   : "Not active. Nothing is shared until you press the button below."}
             </p>
             {active && (
@@ -346,13 +346,13 @@ function TrustedContactShare() {
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   <button type="button" className="btn btn-sm" onClick={requestLocation} disabled={geo === "requesting"} data-testid="request-location">
                     <MapPin aria-hidden size={14} />
-                    {geo === "requesting" ? "Asking browser for location…" : hasCoords ? "Refresh location (stays in this tab)" : "Include my current location (optional)"}
+                    {geo === "requesting" ? "Asking browser for locationâ€¦" : hasCoords ? "Refresh location (stays in this tab)" : "Include my current location (optional)"}
                   </button>
                   <span className="text-[12px] leading-relaxed text-muted">Browser permission is requested only when you click. Nothing is transmitted.</span>
                 </div>
                 {geo === "available" && accuracy !== null && (
                   <p className="mt-2 mb-0 text-[12.5px] leading-relaxed text-teal" data-testid="geo-status">
-                    Location held in this browser tab only (about ±{accuracy} m) — not sent, not saved, cleared when you press Stop.
+                    Location held in this browser tab only (about Â±{accuracy} m) â€” not sent, not saved, cleared when you press Stop.
                   </p>
                 )}
                 {geo === "denied" && (
@@ -374,7 +374,7 @@ function TrustedContactShare() {
                 </button>
               ) : (
                 <button type="button" className="btn btn-danger" onClick={stop} data-testid="stop-share">
-                  <StopCircle aria-hidden size={16} /> Stop — one tap
+                  <StopCircle aria-hidden size={16} /> Stop â€” one tap
                 </button>
               )}
               <button type="button" className="btn btn-sm btn-ghost" onClick={optOut} disabled={!enabled}>
@@ -388,7 +388,7 @@ function TrustedContactShare() {
   );
 }
 
-/* ── Incident note builder ──────────────────────────────────────────────── */
+/* â”€â”€ Incident note builder â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 function IncidentNoteBuilder() {
   const router = useRouter();
@@ -401,7 +401,7 @@ function IncidentNoteBuilder() {
   const [openError, setOpenError] = useState<string | null>(null);
 
   const note = useMemo(() => {
-    const lines: string[] = ["Incident note — written by me", ""];
+    const lines: string[] = ["Incident note â€” written by me", ""];
     lines.push(`When: ${when ? formatDateTime(new Date(when).toISOString()) : "not recorded"}`);
     lines.push(`Where: ${where.trim() || "not recorded"}`);
     lines.push("");
@@ -427,7 +427,7 @@ function IncidentNoteBuilder() {
   async function openInWorkspace() {
     setOpenError(null);
     if (what.trim().length < 8) {
-      setOpenError("Write a few words in “What happened” first — the workspace case starts from your note.");
+      setOpenError("Write a few words in â€œWhat happenedâ€ first â€” the workspace case starts from your note.");
       return;
     }
     setOpenBusy(true);
@@ -499,7 +499,7 @@ function IncidentNoteBuilder() {
           </div>
         </div>
         <div>
-          <label htmlFor="note-what" className="eyebrow mb-1 block">What happened — facts you remember</label>
+          <label htmlFor="note-what" className="eyebrow mb-1 block">What happened â€” facts you remember</label>
           <textarea
             id="note-what"
             className="field min-h-[120px] text-[14px] leading-relaxed"
@@ -525,12 +525,12 @@ function IncidentNoteBuilder() {
           </button>
           <button type="button" className="btn btn-primary" onClick={() => void openInWorkspace()} disabled={openBusy} data-testid="open-note-in-workspace">
             {openBusy ? <LoaderCircle aria-hidden size={15} className="animate-spin" /> : <ArrowRight aria-hidden size={15} />}
-            {openBusy ? "Creating private draft…" : "Open as a private workspace case"}
+            {openBusy ? "Creating private draftâ€¦" : "Open as a private workspace case"}
           </button>
         </div>
         <p className="m-0 text-[12px] leading-relaxed text-muted">
           Opening a case sends this note to the FixSolution workspace on this server for AI processing under the case consents: no location, no attachments and
-          no research use. It starts as a draft — nothing runs until you choose to run it, and only you can delete it.
+          no research use. It starts as a draft â€” nothing runs until you choose to run it, and only you can delete it.
         </p>
         {copyError && <p role="alert" className="m-0 text-[12.5px] leading-relaxed text-amber">{copyError}</p>}
         {openError && <p role="alert" className="m-0 text-[12.5px] leading-relaxed text-amber">{openError}</p>}
@@ -539,18 +539,18 @@ function IncidentNoteBuilder() {
   );
 }
 
-/* ── Page ───────────────────────────────────────────────────────────────── */
+/* â”€â”€ Page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
-export function SafetyApp() {
+export function SafetyApp({ embedded = false }: { embedded?: boolean } = {}) {
   const [discreet, setDiscreet] = useState(false);
 
   return (
     <div className="min-h-screen">
       <a href="#safety-main" className="skip-link">Skip to main content</a>
-      <SiteNav emergencyHref="#emergency" />
+      {!embedded && <SiteNav emergencyHref="#emergency" />}
       <div className={cn(discreet && "discreet")}>
         <main id="safety-main" className="mx-auto w-full max-w-[1440px] px-4 py-5 sm:px-6 lg:py-8">
-          {/* EMERGENCY PANEL — first content in DOM order, no sign-in, no AI. */}
+          {/* EMERGENCY PANEL â€” first content in DOM order, no sign-in, no AI. */}
           <section
             id="emergency"
             aria-labelledby="safety-h1"
@@ -559,7 +559,7 @@ export function SafetyApp() {
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <div className="eyebrow mb-1.5 text-red">Emergency first · no sign-in · no AI · no form</div>
+                <div className="eyebrow mb-1.5 text-red">Emergency first Â· no sign-in Â· no AI Â· no form</div>
                 <h1 id="safety-h1" className="display m-0 max-w-[24ch] text-[34px] leading-[1.02] text-ink sm:text-[46px]">
                   If someone is in immediate danger, call now.
                 </h1>
@@ -592,7 +592,7 @@ export function SafetyApp() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[20px] font-bold leading-tight text-ink">Call 112</span>
-                  <span className="block text-[12.5px] font-medium leading-snug text-soft">India’s all-in-one emergency number — police, fire, ambulance</span>
+                  <span className="block text-[12.5px] font-medium leading-snug text-soft">Indiaâ€™s all-in-one emergency number â€” police, fire, ambulance</span>
                 </span>
               </a>
               <a
@@ -605,21 +605,21 @@ export function SafetyApp() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[20px] font-bold leading-tight text-ink">Call 181</span>
-                  <span className="block text-[12.5px] font-medium leading-snug text-soft">Women Helpline — support for women in distress</span>
+                  <span className="block text-[12.5px] font-medium leading-snug text-soft">Women Helpline â€” support for women in distress</span>
                 </span>
               </a>
             </div>
 
             <div className="mt-4 grid gap-3 text-[13px] leading-relaxed text-soft md:grid-cols-3">
               <div className="rounded-xl border border-line bg-bg/60 px-3.5 py-3">
-                <div className="eyebrow mb-1">112 — emergency</div>
+                <div className="eyebrow mb-1">112 â€” emergency</div>
                 <p className="m-0">
                   For danger to life or safety right now: police, fire or ambulance. Tell the operator what is happening and where you are. If a call fails, try another
                   phone or ask someone nearby for help.
                 </p>
               </div>
               <div className="rounded-xl border border-line bg-bg/60 px-3.5 py-3">
-                <div className="eyebrow mb-1">181 — Women Helpline</div>
+                <div className="eyebrow mb-1">181 â€” Women Helpline</div>
                 <p className="m-0">
                   Support for women facing violence, threats or distress. Official ministry page:{" "}
                   <a href={WCD_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1 font-semibold">
@@ -635,7 +635,7 @@ export function SafetyApp() {
                   <a href={CYBER_CRIME_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1 font-semibold">
                     cybercrime.gov.in <ExternalLink aria-hidden size={12} />
                   </a>
-                  . Report quickly — the faster a fraud is reported, the better the chance of freezing the transfer.
+                  . Report quickly â€” the faster a fraud is reported, the better the chance of freezing the transfer.
                 </p>
               </div>
             </div>
@@ -656,7 +656,7 @@ export function SafetyApp() {
           <section className="mt-7 max-w-[78ch]" aria-labelledby="below-heading">
             <div className="eyebrow mb-1.5">When it is not an immediate emergency</div>
             <h2 id="below-heading" className="display m-0 text-[28px] leading-tight text-ink sm:text-[34px]">
-              Plan, remember and document — on your device.
+              Plan, remember and document â€” on your device.
             </h2>
             <p className="mt-2 mb-0 text-[14px] leading-relaxed text-soft">
               These tools are optional and need no account. Everything here stays in this tab unless you explicitly copy it or open it as a workspace case. Nothing
@@ -674,7 +674,7 @@ export function SafetyApp() {
               <section className="card px-4 py-4" aria-label="Safety notes">
                 <h2 className="m-0 text-[14px] font-semibold text-ink">Before you need it</h2>
                 <ul className="mt-2 mb-0 grid list-disc gap-1.5 pl-5 text-[13px] leading-relaxed text-soft">
-                  <li>Save 112 and 181 in your phone’s contacts under a name only you recognise, if it is safe to do so.</li>
+                  <li>Save 112 and 181 in your phoneâ€™s contacts under a name only you recognise, if it is safe to do so.</li>
                   <li>Share your plan with one trusted person in your own words; this page cannot contact anyone for you.</li>
                   <li>If you decide to report later, you can open an incident note here as a private workspace case and look up official channels without any handoff until you approve it.</li>
                   <li>Do not rely on this page as a covert safety app: discreet mode changes the look of this tab only.</li>
@@ -687,3 +687,4 @@ export function SafetyApp() {
     </div>
   );
 }
+
