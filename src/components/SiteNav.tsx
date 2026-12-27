@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Activity, FlaskConical, Layers, ListChecks, ShieldAlert, UserRound } from "lucide-react";
+import { Activity, FlaskConical, Layers, ListChecks, ShieldAlert, ShieldCheck, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BrandLink } from "./Brand";
 import { SessionChip } from "./SessionChip";
@@ -13,6 +13,7 @@ const BASE_LINKS = [
   { href: "/?view=workspace", view: "workspace", label: "Workspace", Icon: Layers },
   { href: "/?view=demo", view: "demo", label: "Demo", Icon: FlaskConical },
   { href: "/?view=safety", view: "safety", label: "Safety", Icon: ShieldAlert },
+  { href: "/privacy", view: "privacy", label: "Privacy", Icon: ShieldCheck },
 ] as const;
 
 const STAFF_LINKS = [

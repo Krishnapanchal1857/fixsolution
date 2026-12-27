@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { UserAvatar } from "@/components/UserAvatar";
@@ -42,6 +42,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: "Help & Guidance", view: "safety" },
       { label: "Profile & Privacy", view: "workspace" },
+      { label: "Privacy Policy", href: "/privacy" },
     ],
   },
 ];

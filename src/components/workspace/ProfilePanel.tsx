@@ -931,7 +931,11 @@ export function ProfilePanel({
               <section aria-labelledby="profile-policy-heading" className="border-t border-line pt-4">
                 <h3 id="profile-policy-heading" className="m-0 text-[14px] font-semibold text-ink">Policies &amp; notices</h3>
                 <p className="mt-1 mb-2 text-[12.5px] leading-relaxed text-muted">
-                  Notice version <span className="font-mono text-ink">{bundle?.noticeVersion ?? "—"}</span>. Key points of the privacy notice and terms you are using:
+                  Notice version <span className="font-mono text-ink">{bundle?.noticeVersion ?? "—"}</span>. Key points of the privacy notice and terms you are using (
+                  <a href="/privacy" className="font-medium text-accent underline underline-offset-2 hover:opacity-80">
+                    read full Privacy Policy
+                  </a>
+                  ):
                 </p>
                 <details className="card px-3.5 py-2.5 text-[12.5px] leading-relaxed text-soft">
                   <summary className="font-semibold text-ink">Privacy notice summary</summary>
