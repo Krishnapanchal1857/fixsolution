@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
 
-/* ── Typed views over the generated JSON artifacts ───────────────────────── */
+/* â”€â”€ Typed views over the generated JSON artifacts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 export interface PerClassRow {
   label: string;
@@ -133,15 +133,16 @@ export interface EvalHistoryEntry {
   drift: string;
 }
 
-/* ── Props ─────────────────────────────────────────────────────────────── */
+/* â”€â”€ Props â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 export interface EvalDashboardProps {
+  embedded?: boolean;
   metrics: EvalMetrics | null;
   report: EvalReport | null;
   history: EvalHistoryEntry[] | null;
 }
 
-/* ── Small helpers ─────────────────────────────────────────────────────── */
+/* â”€â”€ Small helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 function pct(value: number | null | undefined): string {
   if (value === null || value === undefined || Number.isNaN(value)) return "n/a";
@@ -168,7 +169,7 @@ function GateList({ gates }: { gates: Array<{ name: string; passed: boolean; det
   );
 }
 
-/* ── Tab content components ─────────────────────────────────────────────── */
+/* â”€â”€ Tab content components â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 function ClassificationTab({ metrics }: { metrics: EvalMetrics | null }) {
   if (!metrics) return <p className="muted">Classification metrics are not available.</p>;
@@ -295,7 +296,7 @@ function CalibrationTab({ metrics }: { metrics: EvalMetrics | null }) {
   return (
     <div className="grid gap-4 xl:grid-cols-2">
       <section className="panel p-4 sm:p-5">
-        <h3>Reliability bins — before calibration (validation)</h3>
+        <h3>Reliability bins â€” before calibration (validation)</h3>
         <table className="table">
           <thead>
             <tr>
@@ -320,7 +321,7 @@ function CalibrationTab({ metrics }: { metrics: EvalMetrics | null }) {
         </table>
       </section>
       <section className="panel p-4 sm:p-5">
-        <h3>Reliability bins — after calibration (validation)</h3>
+        <h3>Reliability bins â€” after calibration (validation)</h3>
         <table className="table">
           <thead>
             <tr>
@@ -411,7 +412,7 @@ function LegalTab({ report }: { report: EvalReport | null }) {
   );
 }
 
-/* ── Model history ─────────────────────────────────────────────────────── */
+/* â”€â”€ Model history â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 function ModelHistory({ history }: { history: EvalHistoryEntry[] | null }) {
   return (
@@ -445,7 +446,7 @@ function ModelHistory({ history }: { history: EvalHistoryEntry[] | null }) {
   );
 }
 
-/* ── Main dashboard ────────────────────────────────────────────────────── */
+/* â”€â”€ Main dashboard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 const TABS: Array<{ id: "classification" | "calibration" | "emergency" | "food" | "agent" | "legal"; label: string }> = [
   { id: "classification", label: "Classification" },
@@ -456,21 +457,21 @@ const TABS: Array<{ id: "classification" | "calibration" | "emergency" | "food" 
   { id: "legal", label: "Legal verification" },
 ];
 
-export function EvalDashboard({ metrics, report, history }: EvalDashboardProps) {
+export function EvalDashboard({ metrics, report, history, embedded = false }: EvalDashboardProps) {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("classification");
   const synthetic = (metrics ? metrics.dataset_synthetic : report ? report.dataset_synthetic : false) || false;
 
   return (
     <div className="min-h-screen">
       <a href="#eval-main" className="skip-link">Skip to main content</a>
-      <SiteNav />
+      {!embedded && <SiteNav />}
       <main id="eval-main" className="mx-auto w-full max-w-[1280px] space-y-4 px-4 pb-28 pt-7 sm:px-6 md:pb-16 lg:py-10">
         <header className="panel relative overflow-hidden px-5 py-5 sm:px-7 sm:py-6">
           <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[var(--violet-soft)] blur-3xl" aria-hidden />
           <div className="relative">
             <div className="mb-1.5 flex flex-wrap items-center gap-2">
               <span className="eyebrow">Evaluation artifacts</span>
-              <span className="tag tag-violet">staff-only · real generated metrics</span>
+              <span className="tag tag-violet">staff-only Â· real generated metrics</span>
             </div>
             <h1 className="display m-0 text-[34px] leading-[1.03] text-ink sm:text-[42px]">Evaluation dashboard</h1>
             <p className="mt-2 mb-0 max-w-[70ch] text-[14px] leading-relaxed text-soft">
@@ -481,7 +482,7 @@ export function EvalDashboard({ metrics, report, history }: EvalDashboardProps) 
 
         {synthetic && (
           <div className="rounded-xl border border-amber/50 bg-[var(--amber-soft)] px-4 py-3 text-[13px] leading-relaxed text-soft" role="note">
-            <strong className="font-semibold text-ink">Bootstrap evaluation</strong> — not real-world accuracy.
+            <strong className="font-semibold text-ink">Bootstrap evaluation</strong> â€” not real-world accuracy.
           </div>
         )}
 
@@ -529,3 +530,5 @@ export function EvalDashboard({ metrics, report, history }: EvalDashboardProps) 
     </div>
   );
 }
+
+

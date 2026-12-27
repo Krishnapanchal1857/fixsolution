@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -99,7 +99,7 @@ function ReviewCard({
       </div>
 
       <blockquote className="m-0 mt-3 rounded-xl border border-line bg-bg px-3.5 py-3 text-[13.5px] leading-relaxed text-ink">
-        “{item.inputText}”
+        â€œ{item.inputText}â€
       </blockquote>
 
       <dl className="mt-3 grid gap-2 text-[13px] leading-relaxed sm:grid-cols-3">
@@ -154,7 +154,7 @@ function ReviewCard({
               }}
               data-testid="review-correct-toggle"
             >
-              <CheckCircle2 aria-hidden size={14} /> Correct label…
+              <CheckCircle2 aria-hidden size={14} /> Correct labelâ€¦
             </button>
             <button
               type="button"
@@ -193,7 +193,7 @@ function ReviewCard({
                 disabled={busy !== null}
                 onChange={(e) => setCorrectedLabel(e.target.value)}
               >
-                <option value="">Choose the category you believe applies…</option>
+                <option value="">Choose the category you believe appliesâ€¦</option>
                 {CATEGORIES.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.label} ({c.id})
@@ -201,7 +201,7 @@ function ReviewCard({
                 ))}
               </select>
               <p className="m-0 mt-1.5 text-[12px] leading-relaxed text-muted">
-                A correction records your reviewer opinion. It does not retrain the model or change any user’s case.
+                A correction records your reviewer opinion. It does not retrain the model or change any userâ€™s case.
               </p>
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 <button
@@ -236,7 +236,7 @@ function ReviewCard({
  * the queue directly through their session cookie. The legacy
  * `x-reviewer-token` unlock form stays available for token-only deployments.
  */
-export function ReviewApp({ staff = false }: { staff?: boolean }) {
+export function ReviewApp({ staff = false, embedded = false }: { staff?: boolean; embedded?: boolean }) {
   const [token, setToken] = useState("");
   const [authedToken, setAuthedToken] = useState<string | null>(staff ? "" : null);
   const [items, setItems] = useState<ReviewItem[] | null>(null);
@@ -250,7 +250,7 @@ export function ReviewApp({ staff = false }: { staff?: boolean }) {
     setBusy(true);
     setError(null);
     try {
-      // A supplied legacy token stays in component memory only — never localStorage.
+      // A supplied legacy token stays in component memory only â€” never localStorage.
       // With no token the staff account's HttpOnly session cookie authenticates the call.
       const res = await apiFetch<ReviewListResponse>("/api/review/items", {
         headers: suppliedToken ? { "x-reviewer-token": suppliedToken } : {},
@@ -323,16 +323,16 @@ export function ReviewApp({ staff = false }: { staff?: boolean }) {
   return (
     <div className="min-h-screen">
       <a href="#review-main" className="skip-link">Skip to main content</a>
-      <SiteNav />
+      {!embedded && <SiteNav />}
       <main id="review-main" className="mx-auto w-full max-w-[1180px] px-4 pb-28 pt-7 sm:px-6 md:pb-16 lg:py-10">
         <div className="max-w-[76ch]">
-          <div className="eyebrow mb-2">{staff ? "Human review queue · staff account" : "Human review queue · separate token"}</div>
+          <div className="eyebrow mb-2">{staff ? "Human review queue Â· staff account" : "Human review queue Â· separate token"}</div>
           <h1 className="display m-0 text-[36px] leading-[1.02] text-ink sm:text-[48px]">
             Review uncertain model outputs.
           </h1>
           <p className="mt-3 mb-0 text-[14.5px] leading-relaxed text-soft">
-            Low-confidence classifications and ambiguous label readings are queued here. Reviewer decisions are opinions recorded against the item — they do not
-            retrain the model, are never merged into training data automatically, and never change a user’s case. Only synthetic bootstrap inputs or sealed demo
+            Low-confidence classifications and ambiguous label readings are queued here. Reviewer decisions are opinions recorded against the item â€” they do not
+            retrain the model, are never merged into training data automatically, and never change a userâ€™s case. Only synthetic bootstrap inputs or sealed demo
             inputs reach this queue; private user cases are not stored in it.
           </p>
         </div>
@@ -344,7 +344,7 @@ export function ReviewApp({ staff = false }: { staff?: boolean }) {
             </h2>
             <p className="mt-1.5 mb-4 text-[13px] leading-relaxed text-soft">
               The review queue is disabled unless <code>REVIEWER_TOKEN</code> (8+ characters) is set on the server. The token is sent only in the
-              <code className="ml-1">x-reviewer-token</code> header and is kept in this page’s memory only, so refreshing or closing the tab locks it again.
+              <code className="ml-1">x-reviewer-token</code> header and is kept in this pageâ€™s memory only, so refreshing or closing the tab locks it again.
             </p>
             <form onSubmit={unlock} className="space-y-3">
               <div>
@@ -367,7 +367,7 @@ export function ReviewApp({ staff = false }: { staff?: boolean }) {
               )}
               <button type="submit" className="btn btn-primary" disabled={busy} data-testid="review-unlock">
                 {busy ? <LoaderCircle aria-hidden size={15} className="animate-spin" /> : <KeyRound aria-hidden size={15} />}
-                {busy ? "Checking…" : "Unlock review queue"}
+                {busy ? "Checkingâ€¦" : "Unlock review queue"}
               </button>
             </form>
           </section>
@@ -388,8 +388,8 @@ export function ReviewApp({ staff = false }: { staff?: boolean }) {
                 </button>
               )}
               <span className="font-mono text-[11px] text-muted">
-                {items?.length ?? 0} item(s) · {pendingCount} pending
-                {staff ? " · signed in with a staff role" : ""}
+                {items?.length ?? 0} item(s) Â· {pendingCount} pending
+                {staff ? " Â· signed in with a staff role" : ""}
               </span>
             </div>
 
@@ -455,3 +455,4 @@ export function ReviewApp({ staff = false }: { staff?: boolean }) {
     </div>
   );
 }
+

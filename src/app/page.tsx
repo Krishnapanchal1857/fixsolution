@@ -1,7 +1,7 @@
 import { HomeShell } from "@/components/home/HomeShell";
 import type { HomeView } from "@/components/home/HomeSidebar";
 
-const VIEWS: HomeView[] = ["home", "workspace", "demo", "safety"];
+const VIEWS: HomeView[] = ["home", "workspace", "demo", "safety", "evaluation", "review"];
 
 export default async function HomePage({
   searchParams,

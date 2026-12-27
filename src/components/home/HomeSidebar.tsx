@@ -5,7 +5,7 @@ import { UserAvatar } from "@/components/UserAvatar";
 import { cn } from "@/lib/utils";
 import type { SessionResponse } from "@/lib/api-types";
 
-export type HomeView = "home" | "workspace" | "demo" | "safety";
+export type HomeView = "home" | "workspace" | "demo" | "safety" | "evaluation" | "review";
 
 interface NavItem {
   label: string;
@@ -33,9 +33,9 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: "Insights",
     items: [
-      { label: "AI Evaluation", href: "/evaluation" },
+      { label: "AI Evaluation", view: "evaluation" },
       { label: "Training & Validation", view: "workspace" },
-      { label: "Review Queue", href: "/review" },
+      { label: "Review Queue", view: "review" },
     ],
   },
   {

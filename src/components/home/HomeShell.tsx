@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -14,6 +14,8 @@ import { AIPanel, SafetyFirstPanel, InfoPanel } from "./HomeRightPanels";
 import { WorkspaceApp } from "@/components/workspace/WorkspaceApp";
 import { DemoApp } from "@/components/demo/DemoApp";
 import { SafetyApp } from "@/components/safety/SafetyApp";
+import { ReviewApp } from "@/components/review/ReviewApp";
+import { EvaluationView } from "@/components/evaluation/EvaluationView";
 
 export function HomeShell({ initialView = "home" }: { initialView?: HomeView }) {
   const [session, setSession] = useState<SessionResponse | null>(null);
@@ -60,6 +62,8 @@ export function HomeShell({ initialView = "home" }: { initialView?: HomeView }) 
     );
   }
 
+  const isStaff = session?.user.role === "reviewer" || session?.user.role === "admin";
+
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[255px_minmax(0,1fr)]">
       <HomeSidebar session={session} onSignOut={() => void handleSignOut()} view={view} />
@@ -83,6 +87,8 @@ export function HomeShell({ initialView = "home" }: { initialView?: HomeView }) 
           {view === "workspace" && <WorkspaceApp />}
           {view === "demo" && <DemoApp />}
           {view === "safety" && <SafetyApp />}
+          {view === "evaluation" && <EvaluationView />}
+          {view === "review" && <ReviewApp staff={isStaff} embedded />}
         </main>
       </div>
 
@@ -102,3 +108,4 @@ export function HomeShell({ initialView = "home" }: { initialView?: HomeView }) 
     </div>
   );
 }
+
