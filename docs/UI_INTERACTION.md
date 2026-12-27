@@ -207,3 +207,54 @@ Known limits: the reference screenshot was not available in this environment,
 so the hero photography and the inline microphone/attachment/location controls
 from the written brief could not be reproduced; no fake data or simulated
 agent events were added.
+
+In-page view switching: the home sidebar items for Home, New Investigation,
+My Investigations, Training & Validation, FoodSafe, Women's Safety,
+Help & Guidance and Profile & Privacy link to `/?view=<view>` (`home`,
+`workspace`, `demo`, `safety`) so the home page stays the only page; the
+matching view content (home sections, workspace console, demo and safety
+apps) is rendered inside the home shell. `src/app/page.tsx` parses the
+`view` search parameter and passes it to `HomeShell`. AI Evaluation and
+Review Queue remain links to `/evaluation` and `/review` because those
+pages are server-gated with server-only evaluation artifacts.
+
+
+### 6.9 Home page (glass homepage)
+
+`/` now renders the home shell instead of redirecting to `/workspace`. The
+home is built from `src/components/home/*`:
+
+- `HomeSidebar` — floating frosted-glass sidebar (~255 px) with the
+  Workspace / Insights / Support groups (Home, New Investigation, My
+  Investigations, FoodSafe, Women's Safety; AI Evaluation, Training &
+  Validation, Review Queue; Help & Guidance, Profile & Privacy), a compact
+  privacy note, and a bottom profile block (avatar, display name, account
+  verification status, sign out).
+- `HomeTopbar` — floating glass top bar with a manual location selector
+  (no GPS request), language selector (English/Hindi/Marathi), notification
+  button (shows "No new notifications.") and the account avatar/profile
+  menu.
+- `HomeHero` — full-width photographic hero (`public/images/hero-mumbai.jpg`,
+  a real Wikimedia Commons photo) with a dark navy gradient overlay, the
+  spec label, heading "How can we help you today?", the spec description,
+  and a crystal-glass investigation input (problem description, image
+  attachment, document upload, voice input when the browser supports
+  SpeechRecognition, location-off-by-default note, mint Continue that switches to the in-home workspace view
+  (`/?view=workspace`).
+  Below the input: "You're in control. Review and approve every external
+  action." and a floating Mumbai location badge.
+- `HomeRightPanels` — FixSolution AI panel (online status derived from the
+  real session capabilities, so it reports "Offline (AI features
+  unavailable)" when Gemini is not configured), Safety First panel
+  (explicit that FixSolution is not an emergency service; 112 emergency
+  number; women's safety guidance; link to `/safety`), and a small
+  photographic civic-help panel (`public/images/home-civic.jpg`).
+- `CategoryGrid` — "How can we help?" with the eight quick-access category
+  tiles and an "All categories" link.
+- `ActiveInvestigations` — "Your active investigations" with the real
+  count from the case list and case cards (title, category, created date,
+  status, Continue link to the persistent `/cases/<id>` URL).
+
+Image and document controls only record the selected file names in the
+hero input; nothing is uploaded or persisted by the home. No reference
+screenshot was available, so the layout follows the written brief.

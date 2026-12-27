@@ -313,6 +313,44 @@ function TimelineNode({
   );
 }
 
+function collapseCompletedSteps(events: AgentEvent[]): AgentEvent[] {
+  // Match each step.planned with a subsequent step.completed / step.failed in the
+  // same run (before the next run.started) so completed steps appear only once.
+  const plannedMeta = new Map<number, AgentEvent>();
+  const hiddenPlannedIndices = new Set<number>();
+
+  for (let i = 0; i < events.length; i += 1) {
+    const ev = events[i]!;
+    if (ev.type !== "step.planned" || ev.step === null || ev.step === undefined || !ev.tool) continue;
+    for (let j = i + 1; j < events.length; j += 1) {
+      const next = events[j]!;
+      if (next.type === "run.started") break;
+      if (
+        (next.type === "step.completed" || next.type === "step.failed") &&
+        next.step === ev.step &&
+        next.tool === ev.tool
+      ) {
+        hiddenPlannedIndices.add(i);
+        plannedMeta.set(j, ev);
+        break;
+      }
+    }
+  }
+
+  return events.flatMap((ev, idx) => {
+    if (hiddenPlannedIndices.has(idx)) return [];
+    const planned = plannedMeta.get(idx);
+    if (!planned) return [ev];
+    return [
+      {
+        ...ev,
+        reason: ev.reason ?? planned.reason,
+        args: ev.args ?? planned.args,
+      },
+    ];
+  });
+}
+
 export function Timeline({
   events,
   busy = false,
@@ -328,9 +366,10 @@ export function Timeline({
   showPathHints?: boolean;
   emptyHint?: string;
 }) {
+  const visibleEvents = collapseCompletedSteps(events);
   // undefined = follow the auto rule (newest node while busy / needs you); null = all collapsed.
   const [manualExpand, setManualExpand] = useState<string | null | undefined>(undefined);
-  const latest = events.length > 0 ? events[events.length - 1]! : null;
+  const latest = visibleEvents.length > 0 ? visibleEvents[visibleEvents.length - 1]! : null;
   const autoExpand = latest && (busy || latest.status === "needs_user" || latest.status === "emergency") ? latest.id : null;
   const effectiveExpanded = manualExpand === undefined ? autoExpand : manualExpand;
 
@@ -352,18 +391,18 @@ export function Timeline({
       <span className="sr-only" aria-live="polite">
         {latest ? `${latest.title}. ${latest.summary}` : ""}
       </span>
-      {events.length === 0 ? (
+      {visibleEvents.length === 0 ? (
         <p className="rounded-xl border border-dashed border-line px-4 py-6 text-[13.5px] leading-relaxed text-muted">{emptyHint}</p>
       ) : (
         <ol className="m-0 list-none p-0">
-          {events.map((event, index) => (
+          {visibleEvents.map((event, index) => (
             <TimelineNode
               key={event.id}
               event={event}
               expanded={effectiveExpanded === event.id}
               selected={selectedId === event.id}
               onToggle={() => toggle(event)}
-              isLast={index === events.length - 1}
+              isLast={index === visibleEvents.length - 1}
               showPathHints={showPathHints}
             />
           ))}

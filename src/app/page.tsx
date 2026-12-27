@@ -1,5 +1,15 @@
-import { redirect } from "next/navigation";
+import { HomeShell } from "@/components/home/HomeShell";
+import type { HomeView } from "@/components/home/HomeSidebar";
 
-export default function HomePage() {
-  redirect("/workspace");
+const VIEWS: HomeView[] = ["home", "workspace", "demo", "safety"];
+
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string | string[] }>;
+}) {
+  const { view } = await searchParams;
+  const v = Array.isArray(view) ? view[0] : view;
+  const initialView: HomeView = v && (VIEWS as string[]).includes(v) ? (v as HomeView) : "home";
+  return <HomeShell initialView={initialView} />;
 }

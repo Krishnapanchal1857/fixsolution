@@ -242,6 +242,7 @@ synthetic flag is true.
 
 | Route | Access | Purpose |
 |---|---|---|
+| `/` | public (guest or account) | Glass homepage: sidebar nav, photographic hero with investigation input, category grid, right-side AI/Safety panels, active investigations |
 | `/workspace` | public (guest or account) | Investigation console: intake, case list, live canvas, timeline, decision dock, inspector, profile panel |
 | `/cases/[id]` | case owner only (else not-found) | Persistent investigation page (same console, deep-linkable) |
 | `/demo` | public | Fictional demo scenarios (banner: "Demonstration only") |
